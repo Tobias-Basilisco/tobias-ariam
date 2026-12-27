@@ -623,7 +623,7 @@ const K='#14171C';
 const L='stroke="#2A3240" stroke-width=".8" stroke-linejoin="round" stroke-linecap="round"';
 const GO='url(#icGold)';
 const leaves=(cx,cy,r,from,to,n,side)=>{let o="";for(let i=0;i<n;i++){const a=(from+(to-from)*i/(n-1))*Math.PI/180;const x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);const rot=a*180/Math.PI+(side>0?90:-90)+side*35;o+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="3" ry="1.2" transform="rotate(${rot.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${GO}"/>`;}return o;};
-const barcode=(x,y,h)=>[1,.6,1.4,.6,.9,1.6,.6,1.1,.6,1.3].reduce((o,w,i)=>{o.s+=`<rect x="${o.x.toFixed(1)}" y="${y}" width="${w}" height="${h}" fill="#1E2733"/>`;o.x+=w+(i%2?1.1:.8);return o;},{x,s:""}).s;
+const barcode=(x,y,h)=>[1,.6,1.4,.6,.9,1.6,.6,1.1].reduce((o,w,i)=>{o.s+=`<rect x="${o.x.toFixed(1)}" y="${y}" width="${w}" height="${h}" fill="#1E2733"/>`;o.x+=w+(i%2?1.1:.8);return o;},{x,s:""}).s;
 const ICON = {
  pass:`<svg viewBox="0 0 100 100" aria-hidden="true">
   <g transform="rotate(-13 50 50)"><rect x="18" y="22" width="70" height="36" rx="3" fill="url(#icSky)" ${L}/><rect x="18.6" y="22.6" width="68.8" height="7" rx="2.4" fill="url(#icNavy)"/><path d="M24 38h28M24 44h18" stroke="#1E2733" stroke-width="1.2" opacity=".4"/></g>
